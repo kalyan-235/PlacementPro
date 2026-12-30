@@ -1,0 +1,2 @@
+import {useEffect,useState} from 'react'; import api from '../services/api';
+export default function useApi(path){const [data,setData]=useState(null),[error,setError]=useState(''),[loading,setLoading]=useState(true),[version,setVersion]=useState(0);useEffect(()=>{let active=true;setLoading(true);api.get(path).then(r=>active&&setData(r.data)).catch(e=>active&&setError(e.response?.data?.message||e.message)).finally(()=>active&&setLoading(false));return()=>{active=false}},[path,version]);return {data,error,loading,refresh:()=>setVersion(v=>v+1)}}
